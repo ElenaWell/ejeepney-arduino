@@ -66,3 +66,29 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# New things to ignore (After initializing the project)
+
+
+# Arduino build artifacts
+build/
+*.hex
+*.elf
+*.eep
+*.bin
+*.map
+*.lst
+
+# PlatformIO
+.pio/
+
+# VS Code generated cache
+.vscode/.browse.c_cpp.db*
+.vscode/ipch/
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
