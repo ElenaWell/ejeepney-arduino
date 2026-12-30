@@ -18,7 +18,7 @@
   - Motors automatically stop if communication is interrupted.
 */
 
-#include <Arduino.h>
+#include <Arduino.h> // Intended for VS code to understan
 
 
 
@@ -73,7 +73,7 @@ void setup() {
   // Ensure all motors are stopped at startup.
   stopMotors();
 
-  // Display system status.
+  // Display system status. Intended for serial monitor. (Terminal)
   Serial.println("__________________________");
   Serial.println("E-JEEPNEY SYSTEM READY");
   Serial.println("Waiting for Bluetooth commands...");
@@ -194,32 +194,31 @@ void moveBackward() {
   analogWrite(ENB, MOTOR_SPEED);
 }
 
-// Stop the left motor group while the right group moves forward.
+// Stop the left motor group while the right group moves forward. rawrs hopefully mag work. amen 
 void turnLeft() {
-
-  analogWrite(ENA, 0);
-
+  // Left motor group moves backward.
   digitalWrite(IN1, LOW);
-  digitalWrite(IN2, LOW);
+  digitalWrite(IN2, HIGH);
 
+  // Right motor group moves forward.
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
 
+  analogWrite(ENA, MOTOR_SPEED);
   analogWrite(ENB, MOTOR_SPEED);
 }
 
-// Stop the right motor group while the left group moves forward.
 void turnRight() {
-
-  analogWrite(ENB, 0);
-
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, LOW);
-
+  // Left motor group moves forward.
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
 
+  // Right motor group moves backward.
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
+
   analogWrite(ENA, MOTOR_SPEED);
+  analogWrite(ENB, MOTOR_SPEED);
 }
 
 // Disable both motor channels.
